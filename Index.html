@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Safa ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    width:100%;
+}
+
+.hidden{
+    display:none;
+}
+
+button{
+    background:white;
+    color:black;
+    border:none;
+    border-radius:12px;
+    padding:14px 28px;
+    margin:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+h1,h2,h3,p{
+    margin:15px 0;
+}
+
+#cat{
+    font-size:120px;
+    display:inline-block;
+    animation:bow 2s infinite ease-in-out;
+}
+
+@keyframes bow{
+    0%,100%{
+        transform:rotate(0deg);
+    }
+    50%{
+        transform:rotate(18deg) translateY(15px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start">
+    <h1>Eiii Safa, tutto bene?</h1>
+
+    <button onclick="pathYes()">Siii 😊</button>
+    <button onclick="pathNo()">No :(</button>
+</div>
+
+<div id="content" class="hidden"></div>
+
+<div id="final" class="hidden">
+    <div id="cat">🐱</div>
+
+    <h1>Grande Safa ✨</h1>
+
+    <h2>Ci vediamo presto sorella ❤️</h2>
+</div>
+
+</div>
+
+<script>
+
+const FORMSPREE_URL = "https://formspree.io/f/xpqgapal";
+
+function saveAnswer(answer){
+
+fetch(FORMSPREE_URL,{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json",
+        "Accept":"application/json"
+    },
+    body:JSON.stringify({
+        risposta:answer,
+        data:new Date().toLocaleString()
+    })
+}).catch(()=>{});
+
+}
+
+function pathYes(){
+
+saveAnswer("Tutto bene -> Siii 😊");
+
+document.getElementById("start").classList.add("hidden");
+
+const box=document.getElementById("content");
+box.classList.remove("hidden");
+
+box.innerHTML=`
+<h1>Meno maleeeee 😌</h1>
+`;
+
+setTimeout(()=>{
+
+box.innerHTML=`
+<h2>Volevo chiederti scusa per venerdì.</h2>
+<p>Non volevo pesartela e ora sento energie negative 🥲</p>
+`;
+
+},2000);
+
+setTimeout(()=>{
+
+box.innerHTML=`
+<h1>Accetti le mie scuse? ❤️</h1>
+
+<button onclick="apologyYes()">Siiii 😊</button>
+<button onclick="apologyNo()">No 🥲</button>
+`;
+
+},7000);
+
+}
+
+function pathNo(){
+
+saveAnswer("Tutto bene -> No :(");
+
+document.getElementById("start").classList.add("hidden");
+
+const box=document.getElementById("content");
+box.classList.remove("hidden");
+
+box.innerHTML=`
+<h1>Ouch 😭</h1>
+<p>Spero che questa pagina riesca almeno a strapparti un sorriso...</p>
+`;
+
+setTimeout(()=>{
+
+box.innerHTML=`
+<h2>Comunque volevo chiederti scusa per venerdì.</h2>
+<p>Non volevo pesartela e mi dispiace davvero.</p>
+`;
+
+},2500);
+
+setTimeout(()=>{
+
+box.innerHTML=`
+<h1>Accetti le mie scuse? ❤️</h1>
+
+<button onclick="apologyYes()">Siiii 😊</button>
+<button onclick="apologyNo()">No 🥲</button>
+`;
+
+},9500);
+
+}
+
+function apologyYes(){
+saveAnswer("Scuse accettate 😊");
+afterApology();
+}
+
+function apologyNo(){
+saveAnswer("Scuse non accettate 🥲");
+afterApology();
+}
+
+function afterApology(){
+
+const box=document.getElementById("content");
+
+box.innerHTML=`
+<h1>Grazieeeee Safa ✨</h1>
+<h2>Ti voglio bene sorella ❤️</h2>
+`;
+
+setTimeout(()=>{
+
+box.innerHTML=`
+<h2>Per quanto riguarda l'uscita...</h2>
+
+<h3>Ti va ancora? 👀</h3>
+
+<button onclick="meetingYes1()">Siiiii 😌</button>
+<button onclick="meetingYes2()">Certo che siiiii 😎</button>
+`;
+
+},2500);
+
+}
+
+function meetingYes1(){
+saveAnswer("Uscita -> Siiiii 😌");
+meetingQuestion();
+}
+
+function meetingYes2(){
+saveAnswer("Uscita -> Certo che siiiii 😎");
+meetingQuestion();
+}
+
+function meetingQuestion(){
+
+const box=document.getElementById("content");
+
+box.innerHTML=`
+<h1>YEEEEEEEEES 🎉</h1>
+
+<h2>Facciamo come eravamo rimasti? 🙃</h2>
+
+<h3>Cioè che facciamo martedì se ci sei? 😊</h3>
+
+<button onclick="finalYes1()">Va bene 😊</button>
+<button onclick="finalYes2()">Volentieri 😌</button>
+`;
+
+}
+
+function finalYes1(){
+saveAnswer("Martedì -> Va bene 😊");
+showFinal();
+}
+
+function finalYes2(){
+saveAnswer("Martedì -> Volentieri 😌");
+showFinal();
+}
+
+function showFinal(){
+
+document.getElementById("content").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+
+saveAnswer("Pagina completata 🎉");
+
+}
+
+</script>
+
+</body>
+</html>
